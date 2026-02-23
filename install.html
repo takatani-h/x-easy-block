@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X Easy Block — インストール</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #e7e7e7;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #2e2e2e;
+      border-radius: 16px;
+      padding: 40px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .subtitle {
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+    .step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+      align-items: flex-start;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #1d9bf0;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-body h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+    .step-body p {
+      font-size: 13px;
+      color: #999;
+      line-height: 1.6;
+    }
+    .bookmarklet-link {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #dc3232;
+      color: #fff !important;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: grab;
+      user-select: none;
+      margin-top: 8px;
+      transition: background 0.15s;
+    }
+    .bookmarklet-link:hover { background: #b52828; }
+    .divider {
+      border: none;
+      border-top: 1px solid #2e2e2e;
+      margin: 28px 0;
+    }
+    .usage h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .usage ul {
+      padding-left: 18px;
+      color: #aaa;
+      font-size: 13px;
+      line-height: 2;
+    }
+    code {
+      background: #252525;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+      color: #e7e7e7;
+    }
+    .note {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: #252525;
+      border-left: 3px solid #1d9bf0;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #999;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🚫 X Easy Block</h1>
+    <p class="subtitle">ワンクリックでユーザーをブロックする Bookmarklet</p>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>ブックマークバーを表示</h3>
+        <p>ブラウザのブックマークバーを表示してください。<br>
+          Chrome: <code>Ctrl+Shift+B</code> &nbsp;/&nbsp; Firefox: <code>Ctrl+B</code></p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>下のボタンをブックマークバーへドラッグ</h3>
+        <p>またはボタンを右クリック →「このリンクをブックマークに追加」</p>
+        <a class="bookmarklet-link" href="javascript:(function%20()%20%7B%20'use%20strict'%3B%20if%20(!document.getElementById('easy-block-style'))%20%7B%20const%20style%20%3D%20document.createElement('style')%3B%20style.id%20%3D%20'easy-block-style'%3B%20style.textContent%20%3D%20%60%20.eb-btn%20%7B%20display%3A%20inline-flex%3B%20align-items%3A%20center%3B%20gap%3A%204px%3B%20margin-left%3A%2012px%3B%20padding%3A%204px%2010px%3B%20border%3A%201px%20solid%20rgba(220%2C%2050%2C%2050%2C%200.5)%3B%20border-radius%3A%209999px%3B%20background%3A%20transparent%3B%20color%3A%20rgb(180%2C%2040%2C%2040)%3B%20font-size%3A%2013px%3B%20font-weight%3A%20600%3B%20cursor%3A%20pointer%3B%20transition%3A%20background%200.15s%3B%20vertical-align%3A%20middle%3B%20%7D%20.eb-btn%3Ahover%3Anot(%3Adisabled)%20%7B%20background%3A%20rgba(220%2C%2050%2C%2050%2C%200.12)%3B%20%7D%20.eb-btn%3Adisabled%20%7B%20opacity%3A%200.5%3B%20cursor%3A%20default%3B%20%7D%20.eb-btn.eb-done%20%7B%20border-color%3A%20rgba(0%2C%20160%2C%200%2C%200.5)%3B%20color%3A%20rgb(0%2C%20130%2C%200)%3B%20%7D%20%60%3B%20document.head.appendChild(style)%3B%20%7D%20function%20waitFor(selector%2C%20timeout%20%3D%203000)%20%7B%20return%20new%20Promise((resolve%2C%20reject)%20%3D%3E%20%7B%20const%20el%20%3D%20document.querySelector(selector)%3B%20if%20(el)%20return%20resolve(el)%3B%20const%20obs%20%3D%20new%20MutationObserver(()%20%3D%3E%20%7B%20const%20found%20%3D%20document.querySelector(selector)%3B%20if%20(found)%20%7B%20obs.disconnect()%3B%20resolve(found)%3B%20%7D%20%7D)%3B%20obs.observe(document.body%2C%20%7B%20childList%3A%20true%2C%20subtree%3A%20true%20%7D)%3B%20setTimeout(()%20%3D%3E%20%7B%20obs.disconnect()%3B%20reject(new%20Error(%60timeout%3A%20%24%7Bselector%7D%60))%3B%20%7D%2C%20timeout)%3B%20%7D)%3B%20%7D%20async%20function%20blockUser(article%2C%20btn)%20%7B%20btn.disabled%20%3D%20true%3B%20btn.textContent%20%3D%20'%E2%80%A6'%3B%20try%20%7B%20const%20caret%20%3D%20article.querySelector('%5Bdata-testid%3D%22caret%22%5D')%3B%20if%20(!caret)%20throw%20new%20Error('%22%E2%80%A6%22%20%E3%83%9C%E3%82%BF%E3%83%B3%E3%81%8C%E8%A6%8B%E3%81%A4%E3%81%8B%E3%82%8A%E3%81%BE%E3%81%9B%E3%82%93')%3B%20caret.click()%3B%20await%20new%20Promise(r%20%3D%3E%20setTimeout(r%2C%20400))%3B%20let%20blockItem%20%3D%20document.querySelector('%5Bdata-testid%3D%22block%22%5D')%3B%20if%20(!blockItem)%20%7B%20blockItem%20%3D%20%5B...document.querySelectorAll('%5Brole%3D%22menuitem%22%5D')%5D%20.find(el%20%3D%3E%20%2F%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%7C%5EBlock%2Fi.test(el.textContent.trim()))%3B%20%7D%20if%20(!blockItem)%20throw%20new%20Error('%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%81%8C%E8%A6%8B%E3%81%A4%E3%81%8B%E3%82%8A%E3%81%BE%E3%81%9B%E3%82%93')%3B%20blockItem.click()%3B%20const%20confirmBtn%20%3D%20await%20waitFor('%5Bdata-testid%3D%22confirmationSheetConfirm%22%5D')%3B%20confirmBtn.click()%3B%20btn.textContent%20%3D%20'%E2%9C%93%20%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E6%B8%88'%3B%20btn.classList.add('eb-done')%3B%20%7D%20catch%20(err)%20%7B%20btn.disabled%20%3D%20false%3B%20btn.textContent%20%3D%20'%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF'%3B%20console.error('%5BEasy%20Block%5D'%2C%20err)%3B%20document.dispatchEvent(new%20KeyboardEvent('keydown'%2C%20%7B%20key%3A%20'Escape'%2C%20bubbles%3A%20true%20%7D))%3B%20%7D%20%7D%20function%20addButton(article)%20%7B%20if%20(article.querySelector('.eb-btn'))%20return%3B%20const%20actionBar%20%3D%20article.querySelector('%5Brole%3D%22group%22%5D')%3B%20if%20(!actionBar)%20return%3B%20const%20btn%20%3D%20document.createElement('button')%3B%20btn.className%20%3D%20'eb-btn'%3B%20btn.textContent%20%3D%20'%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF'%3B%20btn.title%20%3D%20'%E3%81%93%E3%81%AE%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E3%82%92%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF'%3B%20btn.addEventListener('click'%2C%20e%20%3D%3E%20%7B%20e.stopPropagation()%3B%20e.preventDefault()%3B%20blockUser(article%2C%20btn)%3B%20%7D)%3B%20actionBar.appendChild(btn)%3B%20%7D%20document.querySelectorAll('article%5Bdata-testid%3D%22tweet%22%5D').forEach(addButton)%3B%20if%20(!window._easyBlockObserver)%20%7B%20window._easyBlockObserver%20%3D%20new%20MutationObserver(()%20%3D%3E%20%7B%20document.querySelectorAll('article%5Bdata-testid%3D%22tweet%22%5D').forEach(addButton)%3B%20%7D)%3B%20window._easyBlockObserver.observe(document.body%2C%20%7B%20childList%3A%20true%2C%20subtree%3A%20true%20%7D)%3B%20%7D%20const%20n%20%3D%20document.querySelectorAll('.eb-btn').length%3B%20console.log(%60%5BEasy%20Block%5D%20%24%7Bn%7D%20%E4%BB%B6%E3%81%AE%E3%83%84%E3%82%A4%E3%83%BC%E3%83%88%E3%81%AB%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E3%83%9C%E3%82%BF%E3%83%B3%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%60)%3B%20%7D)()%3B" title="ブックマークバーへドラッグ">🚫 X Easy Block</a>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>X でクリックして起動</h3>
+        <p>x.com / twitter.com を開き、ブックマークをクリックすると<br>
+          各ツイートに「ブロック」ボタンが現れます。</p>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="usage">
+      <h2>使い方</h2>
+      <ul>
+        <li>ブックマークをクリック → 「ブロック」ボタンが各ツイートに出現</li>
+        <li>ブロックしたいツイートの <strong>「ブロック」</strong> をクリック</li>
+        <li>確認ダイアログも自動でクリックされ、即座にブロック完了</li>
+        <li>完了後は <strong>「✓ ブロック済」</strong> と表示</li>
+        <li>スクロールで増えるツイートにも自動でボタンが追加されます</li>
+      </ul>
+      <p class="note">⚠ ページをリロードするとボタンは消えます。再度ブックマークをクリックしてください。</p>
+    </div>
+  </div>
+</body>
+</html>
